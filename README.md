@@ -16,3 +16,27 @@
 ![alt text](pic/2.png)
 
 可以看到输出图像不是很清晰，感觉是正常的。
+
+# ESP32-S3 Driving an OV7670 (No FIFO) and Streaming via Wi-Fi
+
+About half a year ago, I accidentally bought a troublesome OV7670 camera module.  
+I originally planned to use it with an STM32, but discovered that there are very few examples or tutorials for that combination, so it ended up gathering dust.
+
+Later, while learning about the ESP32, I came across Espressif’s official `esp32-camera` component, which supports various camera models.  
+I decided to give the abandoned OV7670 another try.
+
+Leveraging the ESP32’s powerful Wi-Fi capabilities, I put together this small project.
+
+## Usage Guide
+
+1. Flash the program to your ESP32.
+2. Wire the camera according to the pinout shown in `main` (note that `SDA` and `SCL` may need to be swapped).
+   
+   ![alt text](pic/1.png)
+
+3. Connect to the Wi-Fi network created by the ESP32 (SSID and password can be changed in the code).
+4. Run `wifi.py`.
+
+   ![alt text](pic/2.png)
+
+You’ll see the streamed image isn’t very sharp, which is to be expected.
